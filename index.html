@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JS Tasks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* simple card style */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #007bff;
+            display: inline-block;
+        }
+
+        .output {
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .output p {
+            margin: 5px 0;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        hr {
+            margin: 15px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align:center; margin-bottom:25px; color:#333;">📋 JavaScript Tasks</h2>
+
+        <!-- Task 1: Array Sum -->
+        <div class="card">
+            <h3>📊 Task 1: Sum of Array [1,2,3,4,5]</h3>
+            <div class="output" id="sumOutput"></div>
+        </div>
+
+        <!-- Task 2: Average -->
+        <div class="card">
+            <h3>📈 Task 2: Average of [10,20,30,40,50]</h3>
+            <div class="output" id="avgOutput"></div>
+        </div>
+
+        <!-- Task 3: Login System -->
+        <div class="card">
+            <h3>🔐 Task 3: Login System</h3>
+            <div class="output" id="loginOutput"></div>
+            <button id="loginBtn">🔑 Try Login</button>
+        </div>
+
+        <!-- Task 4: Shopping Discount -->
+        <div class="card">
+            <h3>🛒 Task 4: Shopping Discount</h3>
+            <div class="output" id="discountOutput"></div>
+            <button id="discountBtn">💰 Calculate Discount</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== TASK 1: SUM of arr [1,2,3,4,5] ==========
+        let arr = [1, 2, 3, 4, 5];
+        let sum1 = 0;
+        for (let i = 0; i < arr.length; i++) {
+            sum1 += arr[i];
+        }
+        document.getElementById("sumOutput").innerHTML = `<p>📌 Array: [${arr.join(", ")}]</p><p>🔢 <span class="highlight">Sum = ${sum1}</span></p>`;
+
+        // ========== TASK 2: AVERAGE of numbers [10,20,30,40,50] ==========
+        const numbers = [10, 20, 30, 40, 50];
+        let sum2 = 0;
+        for (let i = 0; i < numbers.length; i++) {
+            sum2 += numbers[i];
+        }
+        let average = sum2 / numbers.length;
+        document.getElementById("avgOutput").innerHTML = `<p>📌 Numbers: [${numbers.join(", ")}]</p><p>➕ Sum = ${sum2}</p><p>📊 <span class="highlight">Average = ${average}</span></p>`;
+
+        // ========== TASK 3: LOGIN SYSTEM (with prompt) ==========
+        let correctUsername = "admin";
+        let correctPassword = "1234";
+
+        function handleLogin() {
+            let username = prompt("Enter Username");
+            let password = prompt("Enter Password");
+
+            let loginResult = "";
+            if (username === correctUsername && password === correctPassword) {
+                loginResult = "✅ Login successful! Welcome, " + username + ".";
+            } else {
+                loginResult = "❌ Invalid Credentials!";
+            }
+            document.getElementById("loginOutput").innerHTML = `<p>🔔 ${loginResult}</p>`;
+        }
+
+        document.getElementById("loginOutput").innerHTML = `<p>⚡ Click "Try Login" to test the login system.</p><p style="font-size:13px; color:#666;">(Username: admin, Password: 1234)</p>`;
+
+        document.getElementById("loginBtn").addEventListener("click", handleLogin);
+
+        // ========== TASK 4: SHOPPING DISCOUNT (with prompt) ==========
+        function calculateDiscount() {
+            let amount = prompt("Enter Shopping amount:");
+            if (amount === null) {
+                document.getElementById("discountOutput").innerHTML = `<p>⚠️ Operation cancelled.</p>`;
+                return;
+            }
+            amount = Number(amount);
+            if (isNaN(amount) || amount < 0) {
+                document.getElementById("discountOutput").innerHTML = `<p>❌ Please enter a valid positive number.</p>`;
+                return;
+            }
+
+            let discount = 0;
+            if (amount > 500) {
+                discount = 20;
+            } else if (amount > 2000) {
+                discount = 10;
+            } else {
+                discount = 0;
+            }
+
+            let discountAmount = (amount * discount) / 100;
+            let finalPrice = amount - discountAmount;
+
+            document.getElementById("discountOutput").innerHTML = `
+                <p>🛍️ Amount: ₹${amount}</p>
+                <p>🏷️ Discount: ${discount}%</p>
+                <p>💸 You save: ₹${discountAmount.toFixed(2)}</p>
+                <p class="highlight">💰 Final price: ₹${finalPrice.toFixed(2)}</p>
+            `;
+        }
+
+        // show initial message for discount
+        document.getElementById("discountOutput").innerHTML = `<p>⚡ Click "Calculate Discount" to enter shopping amount.</p>`;
+        document.getElementById("discountBtn").addEventListener("click", calculateDiscount);
+    </script>
+</body>
+</html>
